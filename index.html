@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vocab Tracker</title>
+  <style>
+    :root { font: 16px/1.55 system-ui, sans-serif; color: #233b36; background: #f4f5ef; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(100% - 2rem, 54rem); margin: clamp(2rem, 9vw, 6rem) auto; }
+    h1 { font-size: clamp(2.4rem, 8vw, 4rem); line-height: 1.05; letter-spacing: -.05em; margin: 0 0 2rem; }
+    h2 { margin: 0 0 .75rem; font-size: 1rem; color: #496b5b; }
+    ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
+    .drill { display: flex; align-items: center; justify-content: space-between; gap: 1rem; color: inherit;
+      text-decoration: none; background: #fff; border: 1px solid #dce5da; border-radius: 1.25rem;
+      padding: clamp(1.25rem, 5vw, 2rem); }
+    .drill:hover { border-color: #528069; background: #fafcf8; }
+    .drill:focus-visible { outline: 2px solid #447a61; outline-offset: 4px; }
+    .drill strong { display: block; font-size: clamp(1.2rem, 5vw, 1.55rem); }
+    .details { display: block; color: #496b5b; margin-top: .35rem; }
+    .arrow { color: #315b4e; font-size: 1.4rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Vocab Tracker</h1>
+    <h2 id="drills">Drills</h2>
+    <ul aria-labelledby="drills">
+      <!-- Add another list item here when a new drill is ready. -->
+      <li>
+        <a class="drill" href="./drill-1.html">
+          <span>
+            <strong>Drill 1 · Essential Verbs</strong>
+            <span class="details">12 vocabulary and writing activities</span>
+          </span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
+    </ul>
+  </main>
+</body>
+</html>
