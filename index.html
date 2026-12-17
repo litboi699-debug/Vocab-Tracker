@@ -10,6 +10,12 @@
     body { margin: 0; }
     main { width: min(100% - 2rem, 54rem); margin: clamp(2rem, 9vw, 6rem) auto; }
     h1 { font-size: clamp(2.4rem, 8vw, 4rem); line-height: 1.05; letter-spacing: -.05em; margin: 0 0 2rem; }
+    [hidden] { display: none !important; }
+    form { display: grid; gap: .65rem; width: min(100%, 32rem); padding: 1.5rem; background: white; border: 1px solid #dce5da; border-radius: 1.25rem; }
+    label { font-weight: 650; }
+    input, button { font: inherit; padding: .7rem .85rem; border: 1px solid #9eafa5; border-radius: .65rem; }
+    button { background: #315b4e; color: white; font-weight: 700; cursor: pointer; }
+    #entryError { margin: 0; }
     h2 { margin: 0 0 .75rem; font-size: 1rem; color: #496b5b; }
     ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
     .drill { display: flex; align-items: center; justify-content: space-between; gap: 1rem; color: inherit;
@@ -25,7 +31,17 @@
 <body>
   <main>
     <h1>Vocab Tracker</h1>
-    <h2 id="drills">Drills</h2>
+    <form id="entry">
+      <label for="name">Full name</label>
+      <input id="name" autocomplete="name" maxlength="120" required>
+      <label for="email">Gmail address (optional)</label>
+      <input id="email" type="email" autocomplete="email" maxlength="254" aria-describedby="emailHint">
+      <small id="emailHint">You’ll need a Gmail address when you submit so we can email your PDF.</small>
+      <p id="entryError" role="alert" hidden></p>
+      <button type="submit">Continue to drills</button>
+    </form>
+    <section id="catalog" hidden>
+    <h2 id="drills" tabindex="-1">Drills</h2>
     <ul aria-labelledby="drills">
       <!-- Add another list item here when a new drill is ready. -->
       <li>
@@ -38,6 +54,43 @@
         </a>
       </li>
     </ul>
+    </section>
   </main>
+  <script>
+    const get = id => document.getElementById(id);
+    const profileKey = 'vocab-tracker-profile';
+    function showDrills() {
+      get('entry').hidden = true;
+      get('catalog').hidden = false;
+      get('drills').focus();
+    }
+
+    try {
+      const profile = JSON.parse(sessionStorage.getItem(profileKey));
+      if (profile?.name) showDrills();
+    } catch {
+      // Show the entry form when there is no usable saved profile.
+    }
+
+    get('entry').addEventListener('submit', event => {
+      event.preventDefault();
+      const name = get('name').value.trim();
+      const email = get('email').value.trim().toLowerCase();
+      const error = get('entryError');
+      if (!name || (email && !/^[a-z0-9][a-z0-9._+-]*@gmail\.com$/.test(email))) {
+        error.textContent = 'Enter your name and, if provided, a valid Gmail address.';
+        error.hidden = false;
+        return;
+      }
+      try {
+        sessionStorage.setItem(profileKey, JSON.stringify({ name, email }));
+      } catch {
+        error.textContent = 'Allow this site to save session data in your browser, then try again.';
+        error.hidden = false;
+        return;
+      }
+      showDrills();
+    });
+  </script>
 </body>
 </html>
